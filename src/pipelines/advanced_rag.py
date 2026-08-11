@@ -1,6 +1,4 @@
 #----Enhanced RAG pipline feature----
-from src.LLM.groq_client import llm
-from src.retriveal.retriever import rag_retriever
 
 def rag_advanced(query, retriever, llm, top_k=5, min_score=0.2, return_context=False):
     """
@@ -38,10 +36,3 @@ def rag_advanced(query, retriever, llm, top_k=5, min_score=0.2, return_context=F
         output['context']= context
     return output
 
-
-#example
-result = rag_advanced("what is java",rag_retriever,llm, top_k=3,min_score=0.1,return_context=True)
-print('answer:', result['answer'])
-print('sources:', result['sources'])
-print('confidence:', result['confidence'])
-print('context preview:', result['context'][:300])

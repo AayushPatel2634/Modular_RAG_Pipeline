@@ -1,4 +1,5 @@
 import os
+from pathlib import Path
 import numpy as np
 import chromadb
 import uuid
@@ -7,7 +8,7 @@ from typing import List, Any
 class VectorStore:
     """Manages document embeddings in chromadb vector store"""
 
-    def __init__(self, collection_name: str = "pdf_documents", persist_directory: str = "../data/vector_store"):
+    def __init__(self, collection_name: str = "pdf_documents", persist_directory: str | None = None):
         """
         Initializes the vector store manager
 
@@ -16,7 +17,11 @@ class VectorStore:
         persist_directory: str : directory path to persist the vector store data
         """
         self.collection_name = collection_name
-        self.persist_directory = persist_directory
+        if persist_directory is None:
+            project_root = Path(__file__).resolve().parents[2]
+            self.persist_directory = str(project_root / "data" / "vector_store")
+        else:
+            self.persist_directory = persist_directory
         self.client = None
         self.collection = None
         self._initialize_vector_store()
@@ -98,7 +103,3 @@ class VectorStore:
             print(f"error adding documents to vector store: {e}")
             raise
         
-
-vectorstore = VectorStore()
-vectorstore
-            

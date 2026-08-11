@@ -1,6 +1,6 @@
 
 from src.vectorstore.vector_store import VectorStore
-from src.embeddings.embedding_manager import EmbeddingManager
+from src.embeddings.embedding_manager import EmbeddingManager, embedding_manager
 
 
 class RAGRetriever:
@@ -79,5 +79,5 @@ class RAGRetriever:
             print(f"Error during retrieval: {e}")
             return []
 
-rag_retriever = RAGRetriever(VectorStore,EmbeddingManager)
-rag_retriever
+vector_store = VectorStore()
+rag_retriever = RAGRetriever(vector_store, embedding_manager)
