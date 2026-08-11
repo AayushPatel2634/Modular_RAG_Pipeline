@@ -1,222 +1,161 @@
-# 🚀 Production RAG System
+# RAG Project
 
-A modular Retrieval-Augmented Generation (RAG) system built from scratch using Python, LangChain, ChromaDB, Sentence Transformers, and Groq LLM.
+A lightweight Retrieval-Augmented Generation (RAG) application built with Python, LangChain, ChromaDB, Sentence Transformers, and Groq.
 
-This project demonstrates the complete RAG pipeline including document ingestion, embedding generation, vector database indexing, semantic search, context retrieval, and LLM-powered question answering.
+This project loads documents from local text and PDF files, converts them into embeddings, stores them in a persistent vector database, and answers questions using a retrieval pipeline with a Groq LLM.
 
----
+## Features
 
-# 📌 Features
+- Text and PDF ingestion
+- Embedding generation with SentenceTransformers
+- ChromaDB persistent vector storage
+- Query retrieval with similarity search
+- Advanced RAG answer generation
+- Source confidence and context preview
+- Modular project structure for experimentation
 
-- Document Loading
-  - Text Loader
-  - PDF Loader
+## Project structure
 
-- Embedding Generation
-  - Sentence Transformers
-  - all-MiniLM-L6-v2
-
-- Vector Database
-  - ChromaDB
-  - Persistent Storage
-
-- Semantic Search
-  - Top-K Retrieval
-  - Similarity Filtering
-
-- LLM Integration
-  - Groq API
-  - Llama 3.1
-
-- RAG Pipelines
-  - Simple RAG
-  - Advanced RAG
-  - Streaming RAG
-
-- Source Citation
-
-- Confidence Score
-
-- Query History
-
-- Modular Project Architecture
-
----
-
-# 🏗 Project Architecture
-
-```
-PDF Documents
-      │
-      ▼
-Document Loader
-      │
-      ▼
-Text Chunking
-      │
-      ▼
-Sentence Transformer
-      │
-      ▼
-Embeddings
-      │
-      ▼
-ChromaDB
-      │
-      ▼
-Retriever
-      │
-      ▼
-Prompt Builder
-      │
-      ▼
-Groq LLM
-      │
-      ▼
-Final Answer
-```
-
----
-
-# 📂 Project Structure
-
-```
-RAG_Project/
-│
-├── app.py
+```text
+RAG/
+├── main.py
 ├── config.py
 ├── README.md
 ├── requirements.txt
-│
+├── pyproject.toml
 ├── data/
 │   ├── books_pdf/
 │   ├── test_files/
 │   └── vector_store/
-│
 ├── src/
-│   ├── ingestion/
 │   ├── embeddings/
-│   ├── vectorstore/
-│   ├── retrieval/
-│   ├── llm/
+│   ├── ingestion/
+│   ├── LLM/
 │   ├── pipelines/
-│   └── utils/
-│
-└── notebooks/
+│   ├── retriveal/
+│   └── vectorstore/
+└── notebook/
 ```
 
----
-
-# 🛠 Technologies Used
+## Tech stack
 
 - Python
 - LangChain
 - ChromaDB
-- Sentence Transformers
-- HuggingFace
-- Groq API
-- Llama 3.1
-- NumPy
-- PyMuPDF
-- dotenv
+- SentenceTransformers
+- Hugging Face Hub
+- Groq LLM API
+- PyMuPDF / PDF loaders
 
----
+## Setup
 
-# ⚙️ Installation
-
-Clone the repository
+1. Clone the repository.
+2. Create and activate a virtual environment.
 
 ```bash
-git clone https://github.com/yourusername/rag-from-scratch.git
-
-cd rag-from-scratch
+python -m venv .venv
+.venv\Scripts\activate
 ```
 
-Create virtual environment
-
-```bash
-python -m venv venv
-```
-
-Activate environment
-
-Windows
-
-```bash
-venv\Scripts\activate
-```
-
-Linux / macOS
-
-```bash
-source venv/bin/activate
-```
-
-Install dependencies
+3. Install dependencies.
 
 ```bash
 pip install -r requirements.txt
 ```
 
----
+4. Create a `.env` file in the project root with your Groq API key.
 
-# 🔑 Environment Variables
-
-Create a `.env` file
-
-```
-GROQ_API_KEY=your_api_key
+```env
+GROQ_API_KEY=your_api_key_here
 ```
 
----
+5. Ensure the project has data in the folders below:
 
-Note: Users needs to build the vector database after cloning the project. 
+- `data/test_files/`
+- `data/books_pdf/`
 
-# ▶️ Running the Project
+## Running the app
+
+Run the main application:
 
 ```bash
-python app.py
+python main.py
 ```
 
-Example
+The app will:
 
+- initialize the embedding model
+- initialize the persistent vector store
+- automatically load and index available documents if the collection is empty
+- ask for a question
+- retrieve relevant context
+- generate an answer with the Groq model
+
+## Example
+
+```text
+Ask: what is java
 ```
-Question:
-What is Machine Learning?
 
-Answer:
-Machine Learning is a subset of Artificial Intelligence...
+Output includes:
+
+- answer
+- sources
+- confidence
+- context preview
+
+## Data flow
+
+```text
+Documents -> Loader -> Embeddings -> ChromaDB -> Retriever -> LLM -> Final answer
 ```
 
----
+## Important behavior
 
-# 📚 Modules
+The vector store is persistent, so documents are indexed once and reused on later runs.
 
-### Document Ingestion
+If the collection is empty, the app will automatically attempt to index local documents. If there are no files in the configured folders, no context will be found.
 
-Loads text and PDF documents into LangChain Documents.
+## Troubleshooting
 
----
+### No relevant context found
 
-### Embedding Generation
+This usually means the vector store is empty.
 
-Converts text into dense vector embeddings using Sentence Transformers.
+Check:
 
----
+- `data/test_files` contains `.txt` files
+- `data/books_pdf` contains `.pdf` files
+- `data/vector_store` is writable
+- the app has run once and indexed the documents
 
-### Vector Store
+### Model download warnings
 
-Stores embeddings inside ChromaDB for semantic retrieval.
+The app may display a warning about unauthenticated Hugging Face requests. This is not fatal. It only affects rate limits and download speed.
 
----
+You can optionally set a Hugging Face token:
 
-### Retriever
+```env
+HF_TOKEN=your_token_here
+```
 
-Finds the most relevant documents using vector similarity search.
+### Groq errors
 
----
+Verify that your Groq API key is valid and included in `.env`:
 
-### RAG Pipeline
+```env
+GROQ_API_KEY=your_api_key_here
+```
+
+## Notes
+
+- The project uses a persistent Chroma collection named `pdf_documents`.
+- The embedding model is `all-MiniLM-L6-v2`.
+- Retrieval quality depends on the quality and quantity of indexed documents.
+
+## License
+
+This project is for learning and experimentation purposes.
 
 Combines retrieved context with the user query and generates an answer using Groq LLM.
 
